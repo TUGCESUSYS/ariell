@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARİAL</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background:#ffffff;
+    }
+
+    nav {
+      background:#390101;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .nav-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      height: 60px;
+    }
+
+    .nav-menu > li {
+      position: relative;
+    }
+
+    .nav-menu > li > a {
+      color: #fff;
+      text-decoration: none;
+      padding: 20px 15px;
+      display: block;
+      transition: background 0.3s;
+    }
+
+    .nav-menu > li:hover > a {
+      background: #390101;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      background-color:#390101;
+      min-width: 200px;
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .dropdown-content li a {
+      color:white;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: background 0.3s;
+    }
+
+   
+
+    .nav-menu > li:hover .dropdown-content {
+      display: block;
+    }
+
+
+    
+
+    .animasyon-text{
+      position:absolute;
+      top:35%;
+      left:70px;
+      transition:translety(-50%) ;
+      transform-style:35 ;
+      color:#390101;
+      font-weight:bold;
+      animation:slideText 3s ease-out forwards;
+      white-space:nowrap;
+      text-shadow:2,2,4 rgb(0,0,0,0.7);
+    }
+    @keyframes slideText{
+      0%{
+        left:-100%;
+      }
+      100%{
+        left:50%;
+        transform:translate(-50%,50%);
+      }
+      
+    }
+     .container {
+      display: flex;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      max-width: 90%;
+      width: 100%;
+    }
+
+    .container img {
+      width: 50%;
+      object-fit: cover;
+    }
+
+    .container .text {
+      padding: 30px;
+      color: #000000;
+      flex: 1;
+    }
+
+    .container .text h2 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+
+    .container .text p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* Responsive: Mobilde alt alta gelsin */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .container img, .container .text {
+        width: 100%;
+      }
+    }
+    .hakımda{
+      margin-left: 40%;
+    }
+
+    .iletisim {
+  padding: 50px 20px;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.iletisim h2 {
+  font-size: 32px;
+  color: #babd8e;
+  margin-bottom: 30px;
+  color:#000000;
+}
+
+.iletisim-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.iletisim-form {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.iletisim-form input,
+.iletisim-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.iletisim-form button {
+  padding: 12px;
+  background-color:#390101;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.iletisim-form button:hover {
+  background-color:#babd8e;
+}
+
+.konum {
+  flex: 1 1 300px;
+  text-align: left;
+  
+}
+.proje {
+  position: relative;
+  overflow: hidden;
+}
+
+.proje-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:#babd8e; /* Yarı saydam siyah katman */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.proje-alt-baslik {
+  font-size: 24px;
+  color: #000000;
+  font-weight: bold;
+  margin-bottom: 30px;
+  animation: slideInRight 1.5s ease-out forwards;
+  opacity: 0;
+}
+
+
+.site-footer {
+    background-color:#390101;
+    color: #ffffff;
+    padding: 40px 20px 20px 20px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo img {
+    width: 150px;
+    margin-bottom: 10px;
+}
+
+.footer-logo p {
+    max-width: 250px;
+    font-size: 14px;
+    color:white;
+}
+
+.footer-links h3,
+.footer-contact h3,
+.footer-social h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color:white;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color:#babd8e;
+}
+
+.footer-contact p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.footer-social a {
+    color:rgb(255, 255, 255);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-social a:hover {
+    color:#babd8e;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-logo, .footer-links, .footer-contact, .footer-social {
+        margin-bottom: 20px;
+    }
+}
+.video{
+  margin-left: 30%;
+}
+
+
+  .ev{
+    margin-left: 40%;
+  }
+  
+
+  </style>
+</head>
+<body>
+  <nav>
+    <ul class="nav-menu">
+       
+      <li><a href="#">Anasayfa</a></li>
+      <li class="dropdown">
+        <a href="#ev">Satın Al</a>
+        <ul class="dropdown-content">
+          <li><a href="#ev">Ev</a></li>
+          <li><a href="#ev">Apart</a></li>
+         
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#ev">Kiralık</a>
+        <ul class="dropdown-content">
+          <li><a href="#ev">Kiralık Ev</a></li>
+          <li><a href="#ev">Kiralık Apart</a></li>
+         
+        </ul>
+      </li>
+      <li><a href="#hakımda">Hakkımızda</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </nav>
+ 
+<img src="indir.jpeg" width="1500"  height="800">
+  <div class="container"> 
+<div class="animasyon-text"> <h1>HOŞ GELDİNİZ! <br>En İyi Gayrimenkul Frsatları Burda! </h1></div>
+</div>
+ <h2 class="ev" href="#ev">SATIN AL/ KİRALA </h2>
+  <div class="container">
+    <img src="https://assets.website-files.com/62bf63397890234858168a07/6312293605c416a54c0b9f66_Farmstead_Rear.webp" alt="Örnek Fotoğraf">
+    <div class="text">
+      <h2>Gayrimenkul Yatırımlarınız İçin Doğru Adres</h2>
+      <p>Ev, apart ve kiralık seçenekleriyle ihtiyaçlarınıza en uygun çözümleri sunuyoruz. Uzman ekibimizle her zaman yanınızdayız.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <img src="https://assets.website-files.com/62bf63397890234858168a07/6308eca8f843b44c927cdfb5_Mason_Rear.webp" alt="Örnek Fotoğraf">
+    <div class="text">
+      <h2>Gayrimenkul Yatırımlarınız İçin Doğru Adres</h2>
+      <p>Ev, apart ve kiralık seçenekleriyle ihtiyaçlarınıza en uygun çözümleri sunuyoruz. Uzman ekibimizle her zaman yanınızdayız.</p>
+    </div>
+  </div>
+ 
+  <div class="container">
+    <img src="https://www.nitravel.rs/wp-content/uploads/2018/05/azur6.jpg" alt="Örnek Fotoğraf">
+    <div class="text">
+      <h2>Gayrimenkul Yatırımlarınız İçin Doğru Adres</h2>
+      <p>Ev, apart ve kiralık seçenekleriyle ihtiyaçlarınıza en uygun çözümleri sunuyoruz. Uzman ekibimizle her zaman yanınızdayız.</p>
+    </div>
+  </div>
+  <div class="container">
+    <img src="https://www.aslanyapiinsaat.com.tr/Upload/750/76170569_5d00_4c58_8b15_fa9adca0d192.jpg" alt="Örnek Fotoğraf">
+    <div class="text">
+      <h2>Gayrimenkul Yatırımlarınız İçin Doğru Adres</h2>
+      <p>Ev, apart ve kiralık seçenekleriyle ihtiyaçlarınıza en uygun çözümleri sunuyoruz. Uzman ekibimizle her zaman yanınızdayız.</p>
+    </div>
+  </div>
+  <h2 class="hakımda">HAKKIMIZDA</h2>
+  <P>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Totam illum eos inventore eum rem tenetur veritatis. Recusandae odit quam excepturi veniam similique quisquam aliquid explicabo cum officiis, ipsum quos fuga!
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum esse dolor laboriosam inventore. Nam deleniti eligendi placeat quae ullam temporibus corporis excepturi voluptates culpa. Deserunt itaque tempora nulla hic illo!
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum reprehenderit tempore ab reiciendis nulla sint aliquid blanditiis. Maxime adipisci distinctio, eveniet aperiam quae, pariatur eius voluptatem molestiae, eum rem animi.
+    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sequi ipsam nihil atque, nobis inventore quasi quaerat culpa voluptatibus esse architecto in necessitatibus vel et alias eveniet itaque hic soluta magnam!
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur voluptate vero, aspernatur eum iure sapiente accusantium ab itaque aut. Maiores porro eveniet consequuntur, ipsam accusantium asperiores molestiae quis harum. Ex.
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias temporibus, adipisci delectus voluptate facere optio esse ratione itaque rerum! Eum, magni nobis placeat quis corporis molestiae facilis vero tempora adipisci!
+    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem saepe a itaque, iure tempore sunt est rem debitis possimus aliquam iusto dolore perspiciatis voluptatum aut maiores fugit inventore atque qui?
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Praesentium autem ipsa doloremque quo eius repudiandae dignissimos earum dolorum expedita voluptatum, reprehenderit illum exercitationem et blanditiis ex veniam consequuntur dolorem. Nemo.
+  </P>
+  <section class="iletisim" id="iletisim">
+  <h2>Başvuru Formu</h2>
+  <div class="iletisim-container">
+    <form class="iletisim-form">
+      <input type="text" placeholder="Adınızz ve Soyadınız:" required>
+      <input type="email" placeholder="E-Posta Adresiniz:" required>
+      <textarea placeholder="Bina ilgisi ve Talepleriniz:" rows="5" required></textarea>
+      <button type="submit">Gönder</button>
+    </form>
+      
+
+    </div>
+  </div>
+</section>
+
+
+   <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+           
+            <h4>Kalitel ve Güven sunuyoruz.</h4>
+        </div>
+
+        <div class="footer-links">
+            <h3>Hızlı Menü</h3>
+            <ul>
+                <li><a href="#anasayfa">Anasayfa</a></li>
+                <li><a href="#anasayfa">Kurumsal</a></li>
+                <li><a href="#projeler">Projeler</a></li>
+                <li><a href="#projeler">Hizmetler</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3>İletişim</h3>
+            <p>Adres: Burdur, Türkiye</p>
+            <p>Telefon: +90 555 555 55 55</p>
+            <p>E-posta: info@aydemir.com</p>
+        </div>
+
+        <div class="footer-social">
+            <h3>Bizi Takip Edin</h3>
+            <a href="https://www.facebook.com/"> Facebook</a><br>
+            <a href="https://www.instagram.com/"> Instagram</a><br>
+            <a href="https://www.linkedin.com/feed/"> LinkedIn</a>
+        </div>
+    </div>
+
+</footer>
+
+
+
+
+
+</body>
+</html>
+
